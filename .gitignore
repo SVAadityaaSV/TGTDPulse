@@ -1,0 +1,22 @@
+## .NET build output
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider / ReSharper
+.idea/
+_ReSharper*/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Local tooling and publish output
+*.publishsettings
+publish/

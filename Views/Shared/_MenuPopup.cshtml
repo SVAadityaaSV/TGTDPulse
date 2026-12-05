@@ -1,0 +1,49 @@
+<div class="menu-backdrop" data-menu-close hidden></div>
+<aside class="menu-popup" id="menu-popup" aria-label="Application menu" aria-hidden="true">
+    <div class="menu-popup__header">
+        <div>
+            <span class="eyebrow">Workspace</span>
+            <h2>Explore Transport Pulse</h2>
+        </div>
+        <button class="icon-button" type="button" data-menu-close aria-label="Close menu"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="menu-links">
+        <div class="menu-group" data-tax-group>
+            <button class="menu-link menu-link--expand" type="button" data-tax-toggle aria-expanded="false">
+                <span class="menu-link__icon"><span class="material-symbols-outlined">account_balance</span></span>
+                <span class="menu-link__label"><strong>Tax</strong><small>Collections & compliance</small></span>
+                <span class="material-symbols-outlined menu-link__chevron">expand_more</span>
+            </button>
+            <div class="menu-sub-links" data-tax-links>
+                <a asp-controller="Tax" asp-action="GreenTax"><span class="material-symbols-outlined">eco</span>Green Tax</a>
+                <a asp-controller="Tax" asp-action="QuarterlyTax"><span class="material-symbols-outlined">calendar_month</span>Quarterly Tax</a>
+                <a asp-controller="Tax" asp-action="LifeTax"><span class="material-symbols-outlined">directions_car</span>Life Tax</a>
+            </div>
+        </div>
+        <a class="menu-link" asp-controller="Services" asp-action="Registration">
+            <span class="menu-link__icon"><span class="material-symbols-outlined">app_registration</span></span>
+            <span class="menu-link__label"><strong>Registration</strong><small>Vahan services & queue</small></span>
+            <span class="material-symbols-outlined menu-link__arrow">arrow_outward</span>
+        </a>
+        <a class="menu-link" asp-controller="Services" asp-action="License">
+            <span class="menu-link__icon"><span class="material-symbols-outlined">badge</span></span>
+            <span class="menu-link__label"><strong>License</strong><small>Sarathi & verification</small></span>
+            <span class="material-symbols-outlined menu-link__arrow">arrow_outward</span>
+        </a>
+        <a class="menu-link" asp-controller="Reports" asp-action="CheckReports">
+            <span class="menu-link__icon"><span class="material-symbols-outlined">fact_check</span></span>
+            <span class="menu-link__label"><strong>Check Reports</strong><small>Inspections & permits</small></span>
+            <span class="material-symbols-outlined menu-link__arrow">arrow_outward</span>
+        </a>
+        <a class="menu-link" asp-controller="Tax" asp-action="RoadSafetyCess">
+            <span class="menu-link__icon"><span class="material-symbols-outlined">traffic</span></span>
+            <span class="menu-link__label"><strong>Road Safety CESS</strong><small>Category breakdown</small></span>
+            <span class="material-symbols-outlined menu-link__arrow">arrow_outward</span>
+        </a>
+        <a class="menu-link" asp-controller="Fees" asp-action="Index">
+            <span class="menu-link__icon"><span class="material-symbols-outlined">receipt_long</span></span>
+            <span class="menu-link__label"><strong>Fees</strong><small>Receipts & fee mix</small></span>
+            <span class="material-symbols-outlined menu-link__arrow">arrow_outward</span>
+        </a>
+    </div>
+</aside>

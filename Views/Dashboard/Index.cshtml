@@ -1,0 +1,87 @@
+@model DashboardViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Dashboard";
+    var hour = DateTime.Now.Hour;
+    var greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    var maxValue = Model.ChartPoints.Max(point => point.Value);
+    var chartCoordinates = string.Join(" ", Model.ChartPoints.Select((point, index) => $"{(Model.ChartPoints.Count == 1 ? 50 : index * 95d / (Model.ChartPoints.Count - 1) + 2.5):0.##},{100 - (double)(point.Value / maxValue * 76):0.##}"));
+}
+<section class="dashboard-page">
+    <div class="page-heading page-heading--dashboard">
+        <div>
+            <span class="eyebrow">Wednesday, 02 December 2026</span>
+            <h1>@greeting, <span class="heading-soft">@Model.OfficerName</span></h1>
+            <p class="muted-copy">Here is the pulse of your region today.</p>
+        </div>
+        <div class="mood-selector" aria-label="Choose your mood">
+            <span class="mood-label">Set the mood</span>
+            <div class="mood-pills">
+                <button class="mood-pill" type="button" data-mood="calm"><span class="mood-swatch mood-swatch--calm"></span>Calm</button>
+                <button class="mood-pill" type="button" data-mood="focused"><span class="mood-swatch mood-swatch--focused"></span>Focused</button>
+                <button class="mood-pill" type="button" data-mood="serene"><span class="mood-swatch mood-swatch--serene"></span>Serene</button>
+                <button class="mood-pill" type="button" data-mood="energized"><span class="mood-swatch mood-swatch--energized"></span>Energized</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero-grid">
+        <article class="card hero-card">
+            <div class="hero-card__copy">
+                <span class="eyebrow">Regional collection · December</span>
+                <h2>Amount collected</h2>
+                <div class="hero-amount">₹@Model.CollectedAmount.ToString("N0", CultureInfo.InvariantCulture)</div>
+                <div class="trend trend--up"><span class="material-symbols-outlined">trending_up</span>@Model.TrendPercentage% <span class="trend-copy">vs last month</span></div>
+                <p class="muted-copy hero-note">A steady week across Pune, Pimpri-Chinchwad and nearby districts.</p>
+            </div>
+            <div class="collection-orbit" aria-label="82 percent of monthly target">
+                <div class="collection-orbit__ring"><div class="collection-orbit__center"><strong>82%</strong><span>of target</span></div></div>
+                <span class="orbit-label orbit-label--top">₹30L target</span>
+                <span class="orbit-label orbit-label--bottom">On track</span>
+            </div>
+        </article>
+        <article class="card chart-card">
+            <div class="card-heading">
+                <div><span class="eyebrow">Collection rhythm</span><h2>Revenue overview</h2></div>
+                <div class="chart-switcher" role="group" aria-label="Chart type">
+                    <button class="chart-switcher__button is-active" type="button" data-chart-target="bar">Bar Graph</button>
+                    <button class="chart-switcher__button" type="button" data-chart-target="pie">Pie Chart</button>
+                    <button class="chart-switcher__button" type="button" data-chart-target="line">Line Graph</button>
+                </div>
+            </div>
+            <div class="chart-panels">
+                <div class="chart-panel chart-panel--bar" data-chart="bar">
+                    <div class="axis-labels"><span>₹6L</span><span>₹4L</span><span>₹2L</span><span>₹0</span></div>
+                    <div class="bar-chart">
+                        @foreach (var point in Model.ChartPoints)
+                        {
+                            var barHeight = (double)(point.Value / maxValue * 100);
+                            <div class="bar-chart__item"><div class="bar-chart__bar" style="height:@barHeight.ToString("0", CultureInfo.InvariantCulture)%"><span>₹@((point.Value / 1000).ToString("N0", CultureInfo.InvariantCulture))k</span></div><small>@point.Label</small></div>
+                        }
+                    </div>
+                </div>
+                <div class="chart-panel chart-panel--pie" data-chart="pie" hidden>
+                    <div class="donut-chart"><div class="donut-chart__center"><strong>₹24.8L</strong><span>total</span></div></div>
+                    <div class="legend-list"><span><i class="legend-dot legend-dot--blue"></i>Tax amount <b>37%</b></span><span><i class="legend-dot legend-dot--sage"></i>Application & service <b>33%</b></span><span><i class="legend-dot legend-dot--peach"></i>Other fees <b>30%</b></span></div>
+                </div>
+                <div class="chart-panel chart-panel--line" data-chart="line" hidden>
+                    <svg class="line-chart" viewBox="0 0 100 100" role="img" aria-label="Revenue line graph"><polyline points="@chartCoordinates"></polyline>@foreach (var point in Model.ChartPoints.Select((value, index) => (value, index))) { <circle cx="@(Model.ChartPoints.Count == 1 ? 50 : point.index * 95d / (Model.ChartPoints.Count - 1) + 2.5)" cy="@(100 - (double)(point.value.Value / maxValue * 76))" r="1.7"></circle> }</svg>
+                    <div class="line-chart__labels">@foreach (var point in Model.ChartPoints) { <span>@point.Label</span> }</div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <div class="section-heading"><div><span class="eyebrow">Financial snapshot</span><h2>Collected revenue metrics</h2></div><div class="section-actions"><a class="button button--ghost" asp-controller="Reports" asp-action="ExportExcel"><span class="material-symbols-outlined">download</span>Export Excel</a><a class="button button--primary" asp-controller="Reports" asp-action="ExportPdf"><span class="material-symbols-outlined">picture_as_pdf</span>Export PDF</a></div></div>
+    <section class="metric-grid">
+        @foreach (var metric in Model.Metrics)
+        {
+            <article class="card metric-card metric-card--@metric.Accent">
+                <div class="metric-card__top"><span class="metric-icon"><span class="material-symbols-outlined">@metric.Icon</span></span><span class="metric-menu material-symbols-outlined">more_horiz</span></div>
+                <h3>@metric.Title</h3>
+                <div class="metric-card__value">₹@metric.Amount.ToString("N0", CultureInfo.InvariantCulture)</div>
+                <div class="metric-card__footer"><span>@metric.Subtitle</span><div class="metric-ring" style="--progress:@metric.Progress"><span>@metric.Progress%</span></div></div>
+            </article>
+        }
+    </section>
+</section>

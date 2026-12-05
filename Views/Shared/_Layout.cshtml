@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <title>@ViewData["Title"] · Transport Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Material+Symbols+Outlined:FILL@0..1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="app-shell">
+    <header class="topbar">
+        <div class="topbar__brand">
+            <a class="brand-mark" asp-controller="Dashboard" asp-action="Index" aria-label="Transport Pulse dashboard">
+                <span class="material-symbols-outlined">local_florist</span>
+            </a>
+            <a class="brand-copy" asp-controller="Dashboard" asp-action="Index">
+                <strong>Transport Pulse</strong>
+                <span>Regional revenue desk</span>
+            </a>
+        </div>
+        <div class="topbar__actions">
+            <span class="sync-badge"><span class="sync-dot"></span>Live Sync <b>•</b> RTO-MH-12</span>
+            <a class="officer-avatar" asp-controller="Settings" asp-action="Index" aria-label="Open officer settings">AD</a>
+        </div>
+    </header>
+    <div class="page-frame">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+    @await Html.PartialAsync("_MenuPopup")
+    @await Html.PartialAsync("_BottomNav")
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
