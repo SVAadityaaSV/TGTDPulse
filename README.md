@@ -10,11 +10,10 @@ dotnet run --project .\TransportDashboard.csproj
 
 The development launch profiles are defined in `Properties\launchSettings.json`.
 
-## Live deployment
+## Deployment status
 
-The application is published at:
+The Azure deployment has been retired. The `rg-tgtdpulse` resource group and
+its App Service resources were removed after review.
 
-https://tgtdpulse-svav393.azurewebsites.net
-
-Azure infrastructure is defined in `infra/main.bicep` and is deployed to the
-`rg-tgtdpulse` resource group in Central India.
+Azure infrastructure remains defined in `infra/main.bicep` for a future
+redeployment.
